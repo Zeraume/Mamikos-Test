@@ -2,7 +2,7 @@
 
 ## Live Demo & Recording
 
-- **Live Demo:**
+- **Live Demo:** https://mamikos-test-umber.vercel.app/
 
 ## Tech Stack
 
