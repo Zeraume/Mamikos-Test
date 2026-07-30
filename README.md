@@ -1,16 +1,30 @@
-# React + Vite
+# Mamikos Clone - Frontend Engineer Technical Test
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Live Demo & Recording
 
-Currently, two official plugins are available:
+- **Live Demo:**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **Framework:** React.js (via Vite)
+- **Language:** JavaScript (ES6+)
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## AI Usage & Workflow
 
-## Expanding the ESLint configuration
+- **AI Tools Used:** Antigravity / Gemini 3.6 Flash
+- **Development Approach:**
+  1. **Scaffolding & Mocking:** Leveraged AI capabilities to quickly structure UI layouts, component structures, and generate structured mock data, accelerating initial setup.
+  2. **Refinement & Verification:** Reviewed and edited AI-generated code to enforce clean code architecture, resolve edge cases, ensure defensive programming checks, and polish full responsiveness across mobile and desktop breakpoints.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Key Decisions & Trade-offs
+
+- **React.js + Vite:** Selected to maximize development velocity, minimize setup overhead, client-side landing page build within the allocated timeframe.
+- **JavaScript Choice:** Prioritized speed of execution and straightforward debugging during the live-recorded session while maintaining modular and readable component design.
+
+## How to Run Locally
+
+1. `git clone <repo-url>`
+2. `npm install`
+3. `npm run dev`
