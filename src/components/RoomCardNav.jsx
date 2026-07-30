@@ -41,9 +41,9 @@ const RoomCardNav = ({
   return (
     <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 ${className}`}>
       {/* Left Side: Title & City Dropdown */}
-      <div className="flex items-center gap-3 relative flex-wrap">
+      <div className="flex items-center gap-3 relative flex-wrap tracking-tight">
         {title && (
-          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800 tracking-tight">
             {title}
           </h2>
         )}
@@ -54,7 +54,7 @@ const RoomCardNav = ({
             <button
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center gap-1.5 text-2xl sm:text-3xl font-semibold text-[#1baa56] hover:text-[#17964c] transition-colors focus:outline-none cursor-pointer underline underline-offset-4 decoration-2"
+              className="room-dropdown"
             >
               <span>{selectedOption}</span>
               <ChevronDown
@@ -74,7 +74,7 @@ const RoomCardNav = ({
                       if (onSelectOption) onSelectOption(opt)
                       setIsDropdownOpen(false)
                     }}
-                    className={`w-full text-left px-4 py-2 text-sm font-semibold transition-colors hover:bg-gray-50 hover:text-[#1baa56] ${
+                    className={`room-dropdown-items ${
                       selectedOption === opt
                         ? 'text-[#1baa56] bg-emerald-50/50'
                         : 'text-gray-700'
