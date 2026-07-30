@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { promoData } from '../constants'
+import PaginationButton from './PaginationButton'
 
 const Carousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -138,19 +138,14 @@ const Carousel = () => {
 
       {/* Navigation Controls under Carousel */}
       <div className="flex items-center justify-center gap-4 mt-5 z-40">
-        {/* Previous Button */}
-        <button
+        {/* Previous Button Template */}
+        <PaginationButton
+          direction="prev"
           onClick={handlePrev}
           disabled={isCoolingDown}
-          aria-label="Promo Sebelumnya"
-          className={`w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center transition-all focus:outline-none ${
-            isCoolingDown
-              ? 'opacity-50 cursor-not-allowed text-gray-400'
-              : 'text-gray-700 hover:text-[#1baa56] hover:border-[#1baa56] hover:shadow-lg cursor-pointer active:scale-95'
-          }`}
-        >
-          <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-        </button>
+          ariaLabel="Promo Sebelumnya"
+          size="md"
+        />
 
         {/* Middle Clickable Text */}
         <a
@@ -164,19 +159,14 @@ const Carousel = () => {
           Lihat semua promo
         </a>
 
-        {/* Next Button */}
-        <button
+        {/* Next Button Template */}
+        <PaginationButton
+          direction="next"
           onClick={handleNext}
           disabled={isCoolingDown}
-          aria-label="Promo Selanjutnya"
-          className={`w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md flex items-center justify-center transition-all focus:outline-none ${
-            isCoolingDown
-              ? 'opacity-50 cursor-not-allowed text-gray-400'
-              : 'text-gray-700 hover:text-[#1baa56] hover:border-[#1baa56] hover:shadow-lg cursor-pointer active:scale-95'
-          }`}
-        >
-          <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-        </button>
+          ariaLabel="Promo Selanjutnya"
+          size="md"
+        />
       </div>
     </div>
   )

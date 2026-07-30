@@ -18,6 +18,7 @@ const Button = ({
 
   const variantStyles = {
     outline: 'btn-outline',
+    outlineGray: 'btn-outline-gray',
     solid: 'btn-solid',
     ghost: 'btn-ghost',
   }

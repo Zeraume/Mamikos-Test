@@ -45,6 +45,10 @@ section {
   @apply border-[1.5px] border-primary text-primary bg-transparent hover:bg-primary/10 active:bg-primary/20;
 }
 
+.btn-outline-gray {
+  @apply border-[1.5px] border-gray-300 text-gray-700 bg-transparent hover:bg-gray-100 active:bg-gray-100;
+}
+
 .btn-solid {
   @apply bg-primary text-white hover:bg-[#17964c] active:bg-[#138040] shadow-sm;
 }
@@ -53,3 +57,8 @@ section {
   @apply text-gray-700 hover:bg-gray-100 hover:text-primary;
 }
 
+/* ROOM CARD */
+
+.room-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center sm:justify-items-start;
+}
