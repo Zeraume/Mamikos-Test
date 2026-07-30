@@ -31,7 +31,7 @@ const LandingPage = () => {
           </p>
 
           {/* Search Bar Container */}
-          <form onSubmit={handleSearch} className="w-full max-w-lg">
+          <form id="hero-search-bar" onSubmit={handleSearch} className="w-full max-w-lg">
             <div className="flex items-center bg-white border border-gray-200 rounded-xl p-1.5 shadow-sm hover:shadow-md transition-all duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
               {/* Search Icon */}
               <div className="pl-3 pr-2 text-gray-400 flex items-center">

@@ -137,7 +137,7 @@ const Carousel = () => {
       </div>
 
       {/* Navigation Controls under Carousel */}
-      <div className="flex items-center justify-center gap-4 mt-5 z-40">
+      <div className="flex items-center justify-center gap-4 mt-5 z-10">
         {/* Previous Button Template */}
         <PaginationButton
           direction="prev"

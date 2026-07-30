@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Smartphone,
   CalendarDays,
@@ -11,16 +11,35 @@ import {
   BedDouble,
   Building2,
   TrendingUp,
+  Search,
 } from "lucide-react";
 import Button from "./Button";
 
 const NavBar = () => {
   const [isSearchDropdownOpen, setIsSearchDropdownOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [showNavSearch, setShowNavSearch] = useState(false);
+  const [navSearchQuery, setNavSearchQuery] = useState("");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const heroSearch = document.getElementById("hero-search-bar");
+      if (heroSearch) {
+        const rect = heroSearch.getBoundingClientRect();
+        // Show navbar search bar when hero search bar scrolls past navbar bottom
+        setShowNavSearch(rect.bottom < 60);
+      } else {
+        setShowNavSearch(window.scrollY > 180);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="w-full bg-white font-sans text-gray-800 shadow-xs border-b border-gray-100 sticky top-0 z-40">
+    <header className="w-full bg-white font-sans text-gray-800 shadow-xs border-b border-gray-100 sticky top-0 z-50">
       {/* Top Utility Bar - Hidden on smaller screens (< lg), shown on lg+ */}
       <div className="hidden lg:block bg-[#f9f9fb] border-b border-gray-200/60 py-1.5 px-4 text-xs text-gray-600">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -58,103 +77,141 @@ const NavBar = () => {
 
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
-        {/* Left: Mamikos Brand Logo */}
-        <a href="/" className="flex items-center gap-2.5 group">
-          {/* Mamikos Mascot SVG Icon */}
-          <div className="w-9 h-9 relative flex items-center justify-center">
-            <svg
-              viewBox="0 0 100 100"
-              className="w-full h-full transform group-hover:scale-105 transition-transform"
+        {/* Left: Mamikos Brand Logo / Searchbar */}
+        <div className="flex items-center gap-2.5">
+          <a href="/" className="flex items-center gap-2.5 group shrink-0">
+            {/* Mamikos Mascot SVG Icon */}
+            <div className="w-9 h-9 relative flex items-center justify-center">
+              <svg
+                viewBox="0 0 100 100"
+                className="w-full h-full transform group-hover:scale-105 transition-transform"
+              >
+                {/* Hair Base */}
+                <circle cx="50" cy="52" r="36" fill="#3a2318" />
+                <circle cx="28" cy="48" r="14" fill="#3a2318" />
+                <circle cx="72" cy="48" r="14" fill="#3a2318" />
+                <circle cx="34" cy="32" r="13" fill="#3a2318" />
+                <circle cx="66" cy="32" r="13" fill="#3a2318" />
+                <circle cx="50" cy="28" r="14" fill="#3a2318" />
+
+                {/* Green Clips / Rolls */}
+                <circle
+                  cx="28"
+                  cy="24"
+                  r="7"
+                  fill="#1baa56"
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="40"
+                  cy="18"
+                  r="7"
+                  fill="#1baa56"
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="60"
+                  cy="18"
+                  r="7"
+                  fill="#1baa56"
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="72"
+                  cy="24"
+                  r="7"
+                  fill="#1baa56"
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                />
+
+                {/* Face */}
+                <ellipse cx="50" cy="56" rx="22" ry="20" fill="#fde3cf" />
+
+                {/* Eyes */}
+                <circle cx="42" cy="54" r="2.5" fill="#2d1c13" />
+                <circle cx="58" cy="54" r="2.5" fill="#2d1c13" />
+
+                {/* Cheeks */}
+                <ellipse
+                  cx="38"
+                  cy="58"
+                  rx="3.5"
+                  ry="2"
+                  fill="#f7a8b8"
+                  opacity="0.6"
+                />
+                <ellipse
+                  cx="62"
+                  cy="58"
+                  rx="3.5"
+                  ry="2"
+                  fill="#f7a8b8"
+                  opacity="0.6"
+                />
+
+                {/* Smile */}
+                <path
+                  d="M 44 62 Q 50 67 56 62"
+                  fill="none"
+                  stroke="#2d1c13"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+
+                {/* Bangs */}
+                <path
+                  d="M 32 46 Q 42 50 50 45 Q 58 50 68 46 Q 50 38 32 46 Z"
+                  fill="#3a2318"
+                />
+              </svg>
+            </div>
+
+            {/* Logo Text (Hidden when Searchbar is visible) */}
+            {!showNavSearch && (
+              <span className="text-2xl font-bold text-[#1baa56] tracking-tight font-sans">
+                mamikos
+              </span>
+            )}
+          </a>
+
+          {/* Searchbar when scrolled past hero searchbar */}
+          {showNavSearch && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (navSearchQuery.trim()) {
+                  alert(`Mencari kos untuk: "${navSearchQuery}"`);
+                }
+              }}
+              className="flex-1 w-full max-w-[280px] xs:max-w-[360px] sm:max-w-[480px] md:max-w-[640px] lg:max-w-[760px] xl:max-w-[820px] transition-all duration-300"
             >
-              {/* Hair Base */}
-              <circle cx="50" cy="52" r="36" fill="#3a2318" />
-              <circle cx="28" cy="48" r="14" fill="#3a2318" />
-              <circle cx="72" cy="48" r="14" fill="#3a2318" />
-              <circle cx="34" cy="32" r="13" fill="#3a2318" />
-              <circle cx="66" cy="32" r="13" fill="#3a2318" />
-              <circle cx="50" cy="28" r="14" fill="#3a2318" />
-
-              {/* Green Clips / Rolls */}
-              <circle
-                cx="28"
-                cy="24"
-                r="7"
-                fill="#1baa56"
-                stroke="#ffffff"
-                strokeWidth="2"
-              />
-              <circle
-                cx="40"
-                cy="18"
-                r="7"
-                fill="#1baa56"
-                stroke="#ffffff"
-                strokeWidth="2"
-              />
-              <circle
-                cx="60"
-                cy="18"
-                r="7"
-                fill="#1baa56"
-                stroke="#ffffff"
-                strokeWidth="2"
-              />
-              <circle
-                cx="72"
-                cy="24"
-                r="7"
-                fill="#1baa56"
-                stroke="#ffffff"
-                strokeWidth="2"
-              />
-
-              {/* Face */}
-              <ellipse cx="50" cy="56" rx="22" ry="20" fill="#fde3cf" />
-
-              {/* Eyes */}
-              <circle cx="42" cy="54" r="2.5" fill="#2d1c13" />
-              <circle cx="58" cy="54" r="2.5" fill="#2d1c13" />
-
-              {/* Cheeks */}
-              <ellipse
-                cx="38"
-                cy="58"
-                rx="3.5"
-                ry="2"
-                fill="#f7a8b8"
-                opacity="0.6"
-              />
-              <ellipse
-                cx="62"
-                cy="58"
-                rx="3.5"
-                ry="2"
-                fill="#f7a8b8"
-                opacity="0.6"
-              />
-
-              {/* Smile */}
-              <path
-                d="M 44 62 Q 50 67 56 62"
-                fill="none"
-                stroke="#2d1c13"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-
-              {/* Bangs */}
-              <path
-                d="M 32 46 Q 42 50 50 45 Q 58 50 68 46 Q 50 38 32 46 Z"
-                fill="#3a2318"
-              />
-            </svg>
-          </div>
-
-          {/* Logo Text */}
-          <span className="text-2xl font-bold text-[#1baa56] tracking-tight font-sans">
-            mamikos
-          </span>
-        </a>
+              <div className="flex items-center bg-white border border-gray-200 rounded-xl p-1 sm:p-1.5 shadow-sm focus-within:border-[#1baa56] focus-within:ring-2 focus-within:ring-[#1baa56]/20">
+                <div className="pl-3 pr-2 text-gray-400 flex items-center shrink-0">
+                  <Search className="w-5 h-5 text-gray-500 stroke-[2.2]" />
+                </div>
+                <input
+                  type="text"
+                  value={navSearchQuery}
+                  onChange={(e) => setNavSearchQuery(e.target.value)}
+                  placeholder="Masukan nama lokasi/area/alamat"
+                  className="w-full bg-transparent py-1.5 px-2 text-gray-800 placeholder-gray-400 focus:outline-none text-xs sm:text-sm font-semibold"
+                />
+                <Button
+                  type="submit"
+                  variant="solid"
+                  size="md"
+                  className="px-5 sm:px-6 py-2 text-xs sm:text-sm font-bold shrink-0 cursor-pointer rounded-lg"
+                >
+                  Cari
+                </Button>
+              </div>
+            </form>
+          )}
+        </div>
 
         {/* Right Desktop Nav Links (Hidden on mobile/md, shown on lg+) */}
         <div className="hidden lg:flex items-center space-x-10 text-sm">
