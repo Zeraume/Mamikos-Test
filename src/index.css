@@ -64,7 +64,11 @@ section {
 /* ROOM CARD */
 
 .room-grid {
-  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center sm:justify-items-start;
+  @apply flex overflow-x-auto gap-4 pb-3 snap-x scrollbar-none sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:pb-0 justify-start items-stretch;
+}
+
+.room-grid > * {
+  @apply shrink-0 w-[230px] sm:w-full snap-start;
 }
 
 .room-dropdown {
@@ -79,6 +83,15 @@ section {
 
 .region-grid {
   @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6;
+}
+
+/* SCROLLBAR UTILITY */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* ANIMATION */
