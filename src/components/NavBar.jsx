@@ -172,24 +172,64 @@ const NavBar = () => {
 
             {/* Dropdown Menu */}
             {isSearchDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50">
+              <div className="absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
                 <a
                   href="#kos"
-                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#1baa56]"
+                  onClick={() => setIsSearchDropdownOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-800 hover:bg-gray-50 hover:text-[#1baa56] transition-colors"
                 >
-                  Kos Murah
+                  <BedDouble className="w-5 h-5 text-gray-800" />
+                  <span className="font-medium">Kos</span>
+                </a>
+                <a
+                  href="#kos-singgahsini"
+                  onClick={() => setIsSearchDropdownOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-800 hover:bg-gray-50 hover:text-[#1baa56] transition-colors"
+                >
+                  <div className="w-5 h-5 flex items-center justify-center">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+                      <path
+                        d="M12 4C8 4 6 7 6 10C6 14 12 14 12 17C12 19 10 20 8 20"
+                        stroke="#7e22ce"
+                        strokeWidth="2.8"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M16 4C12 4 10 7 10 10C10 14 16 14 16 17C16 19 14 20 12 20"
+                        stroke="#ec4899"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        opacity="0.85"
+                      />
+                    </svg>
+                  </div>
+                  <span className="font-medium">Kos Singgahsini & Apik</span>
+                </a>
+                <a
+                  href="#kos-andalan"
+                  onClick={() => setIsSearchDropdownOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-800 hover:bg-gray-50 hover:text-[#1baa56] transition-colors"
+                >
+                  <div className="w-5 h-5 rounded-full bg-[#f5a623] text-white flex items-center justify-center font-bold text-[10px] leading-none">
+                    A
+                  </div>
+                  <span className="font-medium">Kos Andalan</span>
                 </a>
                 <a
                   href="#apartemen"
-                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#1baa56]"
+                  onClick={() => setIsSearchDropdownOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-800 hover:bg-gray-50 hover:text-[#1baa56] transition-colors"
                 >
-                  Apartemen
+                  <Building2 className="w-5 h-5 text-gray-800" />
+                  <span className="font-medium">Apartemen</span>
                 </a>
                 <a
-                  href="#kontrakan"
-                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#1baa56]"
+                  href="#jual-beli-properti"
+                  onClick={() => setIsSearchDropdownOpen(false)}
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-800 hover:bg-gray-50 hover:text-[#1baa56] transition-colors"
                 >
-                  Kontrakan
+                  <House className="w-5 h-5 text-gray-800" />
+                  <span className="font-medium">Jual-Beli Properti</span>
                 </a>
               </div>
             )}
