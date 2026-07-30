@@ -333,14 +333,14 @@ const NavBar = () => {
       {/* Sidebar Overlay Backdrop */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/40 z-50 transition-opacity duration-300"
+          className="fixed inset-0 bg-black/40 z-[60] transition-opacity duration-300"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Slide-out Sidebar Drawer (Full screen on mobile, w-[360px] on md+) */}
       <aside
-        className={`fixed top-0 right-0 bottom-0 w-full md:w-[360px] bg-white z-50 shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 bottom-0 w-full md:w-[360px] bg-white z-[70] shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out ${
           isSidebarOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >

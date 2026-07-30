@@ -23,7 +23,7 @@ const MobileButton = () => {
   ]
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 py-1.5 px-4 block sm:hidden shadow-lg">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 py-1.5 px-4 block sm:hidden shadow-lg">
       <div className="flex items-center justify-around max-w-md mx-auto">
         {navItems.map((item) => {
           const Icon = item.icon
