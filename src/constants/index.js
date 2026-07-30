@@ -369,6 +369,89 @@ const promoLagiKosList = [
   }
 ]
 
+const popularRegions = [
+  {
+    id: 1,
+    title: 'Kos Yogyakarta',
+    image: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 2,
+    title: 'Kos Jakarta',
+    image: 'https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 3,
+    title: 'Kos Bandung',
+    image: 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 4,
+    title: 'Kos Surabaya',
+    image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 5,
+    title: 'Kos Malang',
+    image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 6,
+    title: 'Kos Semarang',
+    image: 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 7,
+    title: 'Kos Medan',
+    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80'
+  }
+]
+
+const popularCampuses = [
+  {
+    id: 1,
+    name: 'UGM',
+    city: 'Jogja',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_UGM.svg'
+  },
+  {
+    id: 2,
+    name: 'UNDIP',
+    city: 'Semarang',
+    logo: 'https://upload.wikimedia.org/wikipedia/id/e/eb/Logo_Universitas_Diponegoro.png'
+  },
+  {
+    id: 3,
+    name: 'UI',
+    city: 'Depok',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/0/07/Makara_UI.png'
+  },
+  {
+    id: 4,
+    name: 'UNPAD',
+    city: 'Jatinangor',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Logo_Unpad.svg'
+  },
+  {
+    id: 5,
+    name: 'STAN',
+    city: 'Jakarta',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Logo_PKN_STAN.png'
+  },
+  {
+    id: 6,
+    name: 'UB',
+    city: 'Malang',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/7/75/Logo_Universitas_Brawijaya.svg'
+  },
+  {
+    id: 7,
+    name: 'UNAIR',
+    city: 'Surabaya',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/b/b7/Universitas_Airlangga_logo.png'
+  }
+]
+
 export {
   promoData,
   dummyKosList,
@@ -377,4 +460,6 @@ export {
   promoLagiCities,
   rekomendasiKosList,
   promoLagiKosList,
+  popularRegions,
+  popularCampuses,
 }

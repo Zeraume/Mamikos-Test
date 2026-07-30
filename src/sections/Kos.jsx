@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import RoomCard from '../components/RoomCard'
 import RoomCardNav from '../components/RoomCardNav'
+import RegionCard from '../components/RegionCard'
+import CampusCard from '../components/CampusCard'
 import {
   dummyKosList,
   cities,
   rekomendasiKosList,
   rekomendasiCities,
   promoLagiKosList,
-  promoLagiCities
+  promoLagiCities,
+  popularRegions,
+  popularCampuses
 } from '../constants'
 
 const ITEMS_PER_PAGE = 4
@@ -48,7 +52,7 @@ const Kos = () => {
       : promoLagiKosList.filter((item) => item.city === promoLagiCity)
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="section-padding">
       <div className="space-y-12">
         {/* SECTION 1: PROMO NGEBUT */}
         <div className="space-y-6">
@@ -164,6 +168,56 @@ const Kos = () => {
                 Tidak ada kos ditemukan untuk {promoLagiCity}.
               </div>
             )}
+          </div>
+        </div>
+
+        {/* SECTION 4: AREA KOS TERPOPULER */}
+        <div className="space-y-6 pt-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800 tracking-tight">
+            Area Kos Terpopuler
+          </h2>
+
+          <div className="region-grid">
+            {popularRegions.map((region) => (
+              <RegionCard
+                key={region.id}
+                title={region.title}
+                image={region.image}
+                onClick={() => alert(`Membuka ${region.title}`)}
+              />
+            ))}
+
+            {/* 8th Card: Special "Lihat semua →" Card */}
+            <RegionCard
+              isViewAll={true}
+              onClick={() => alert('Membuka seluruh area kos terpopuler')}
+            />
+          </div>
+        </div>
+
+        {/* SECTION 5: KOS SEKITAR KAMPUS */}
+        <div className="space-y-6 pt-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800 tracking-tight">
+            Kos Sekitar Kampus
+          </h2>
+
+          {/* 2 Rows x 4 Columns Grid (8 slots total: 7 campus cards + 1 view all card) */}
+          <div className="region-grid">
+            {popularCampuses.map((campus) => (
+              <CampusCard
+                key={campus.id}
+                name={campus.name}
+                city={campus.city}
+                logo={campus.logo}
+                onClick={() => alert(`Membuka kos sekitar ${campus.name} (${campus.city})`)}
+              />
+            ))}
+
+            {/* 8th Card: Special "Lihat semua →" Card */}
+            <CampusCard
+              isViewAll={true}
+              onClick={() => alert('Membuka seluruh kos sekitar kampus')}
+            />
           </div>
         </div>
       </div>
