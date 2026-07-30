@@ -2,6 +2,7 @@ import NavBar from './components/NavBar'
 import LandingPage from './sections/LandingPage'
 import Kos from './sections/Kos'
 import Features from './sections/Features'
+import Footer from './sections/Footer'
 
 const App = () => {
   return (
@@ -12,6 +13,7 @@ const App = () => {
         <Kos />
         <Features />
       </main>
+      <Footer />
     </div>
   )
 }

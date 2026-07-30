@@ -10,10 +10,10 @@ const Features = () => {
       <div className="section-padding py-4">
         {/* Main Header & Description - Centered */}
         <div className="flex flex-col items-center text-center max-w-5xl mx-auto space-y-4">
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#2e3a44] tracking-tight">
+          <h2 className="text-xl sm:text-xl lg:text-2xl font-bold text-[#2e3a44] tracking-tight">
             Mamikos - Aplikasi Anak Kos No. 1 di Indonesia
           </h2>
-          <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-normal">
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-normal text-justify">
             Mamikos memanfaatkan teknologi untuk berkembang dari aplikasi cari kos menjadi aplikasi
             yang memudahkan calon anak kos untuk booking properti kos dan juga melakukan pembayaran
             kos. Saat ini kami memiliki lebih dari 2 juta kamar kos yang tersebar di lebih dari 140 kota
@@ -47,10 +47,10 @@ const Features = () => {
           <div className="mt-6 max-w-5xl mx-auto space-y-6 text-left transition-all duration-300">
             {featuresList.map((item) => (
               <div key={item.letter} className="space-y-1">
-                <h3 className="text-sm sm:text-base font-bold text-[#2e3a44]">
+                <h3 className="text-sm sm:text-base font-semibold text-gray-800">
                   {item.letter}. &nbsp;{item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pl-5 sm:pl-6">
+                <p className="text-xs sm:text-sm text-gray-800 leading-relaxed pl-5 sm:pl-6">
                   {item.description}
                 </p>
               </div>

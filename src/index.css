@@ -80,3 +80,15 @@ section {
 .region-grid {
   @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6;
 }
+
+/* ANIMATION */
+
+.hover-animation {
+  @apply text-gray-800 hover:text-gray-500 transition-colors;
+}
+
+/* FOOTER */
+
+.footer-title {
+  @apply text-base font-semibold text-gray-800 uppercase tracking-wider mb-7;
+}
