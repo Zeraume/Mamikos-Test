@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Search } from 'lucide-react'
 import NavBar from '../components/NavBar'
 import Button from '../components/Button'
+import Carousel from '../components/Carousel'
 
 const LandingPage = () => {
   const [searchQuery, setSearchQuery] = useState('')
@@ -63,8 +64,9 @@ const LandingPage = () => {
             </form>
           </div>
 
-          {/* Right Side: Image */}
-          <div className="lg:col-span-5 flex justify-center items-center">
+          {/* Carousel Section spanning full width below hero header and search bar */}
+          <div className="col-span-1 lg:col-span-12 mt-4 sm:mt-8">
+            <Carousel />
           </div>
         </div>
       </main>
